@@ -1,0 +1,6 @@
+# Runtime
+requests>=2.31
+pyodbc
+
+# Desarrollo (opcional)
+# pytest>=8
