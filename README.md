@@ -68,6 +68,14 @@ y `ChangedDate` está contaminado por ediciones masivas.
 
 También se puede usar `menu.bat` como menú.
 
+## Azure Function (timer)
+
+`function_app.py` corre `devops_sincronizar_cada_hora` (`0 15 * * * *`, cada
+hora a los :15): ejecuta `importar_azure_devops`, `importar_iteraciones` e
+`importar_workitems`, con un lock de SQL para no superponerse. Las variables de
+la tabla de arriba se cargan como *Application settings*. No desplegar junto con
+otra Function App que ya sincronice Azure DevOps.
+
 ## Tests
 
 ```bat
@@ -88,6 +96,7 @@ cada corrida.
 
 ```text
 menu.bat                         # menú interactivo
+function_app.py · host.json      # Azure Function (timer horario)
 cli/                             # importar_azure_devops · importar_workitems · importar_iteraciones
 config/settings.py               # .env tipado
 etl/conn/                        # cliente HTTP de Azure DevOps + conexión SQL
