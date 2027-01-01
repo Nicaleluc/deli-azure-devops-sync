@@ -1,5 +1,7 @@
 # Azure DevOps Sync
 
+[![tests](https://github.com/Nicaleluc/deli-azure-devops-sync/actions/workflows/tests.yml/badge.svg)](https://github.com/Nicaleluc/deli-azure-devops-sync/actions/workflows/tests.yml)
+
 Sincronización incremental de **Azure DevOps → Azure SQL**.
 
 Descarga repositorios, branches, commits, pull requests, iteraciones y work

@@ -1,6 +1,10 @@
+import os
 import pyodbc
 
 from config.settings import SQL_DATABASE, SQL_PASSWORD, SQL_SERVER, SQL_USERNAME
+
+# "yes" solo para un servidor con certificado autofirmado.
+_CONFIAR_CERT = "yes" if os.getenv("SQL_TRUST_SERVER_CERTIFICATE", "").lower() == "yes" else "no"
 
 
 def _conn_str():
@@ -10,7 +14,7 @@ def _conn_str():
         f"DATABASE={SQL_DATABASE};"
         f"UID={SQL_USERNAME};"
         f"PWD={SQL_PASSWORD};"
-        "TrustServerCertificate=yes;"
+        f"TrustServerCertificate={_CONFIAR_CERT};"
     )
 
 
